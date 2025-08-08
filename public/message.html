@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message</title>
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./message.css">
+</head>
+
+<body>
+    <!-- Message container for notifications -->
+    <div id="message-container"></div>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="left">
+            <i class="fas fa-comments icon"></i>
+            <h1>Chat Application</h1>
+        </div>
+        <a href="./sparkHome.html" class="return-home">Home</a>
+    </div>
+
+
+    <!-- Main Chat Container -->
+    <div class="chatContainer">
+        <!-- User List Section -->
+        <div id="userDiv">
+            <div class="user-header">
+                <h3>Chat List</h3>
+                <button id="addUserButton" class="add-user-btn" onclick="addUser()">+
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div id="userList">
+                <!-- User/Group list will be inserted here -->
+            </div>
+        </div>
+
+
+        <!-- Message Section -->
+        <div id="messageDiv">
+            <div class="message-header">
+                <h3 id="chatUserName">Select a chat</h3>
+            </div>
+            <div id="chatMessages">
+                <!-- Messages will be inserted here -->
+                <div class="no-messages">Select a chat to start messaging</div>
+            </div>
+            <div class="messageInputArea">
+                <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                <button id="sendButton">Send</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Add User Popup -->
+    <div id="popup" class="popup hidden">
+        <div class="popup-header">
+            <span>Add New Chat</span>
+            <span class="close-btn" id="closePopup" onclick="closePopup()">&times;</span>
+        </div>
+        <div class="popup-body">
+            <input type="text" id="searchUser" placeholder="Search users..." oninput="searchUser()">
+            <div id="suggestedUsers" class="suggested-list">
+                <!-- Suggested users will appear here -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <div class="portal-footer">
+        <p>&copy; 2025 Chat Application. All rights reserved.</p>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./message.js"></script>
+</body>
+
+</html>

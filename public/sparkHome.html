@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark</title>
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./sparkHome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="message-container"></div>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">Spark</div>
+            <nav>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul id="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#"
+                            onclick="showMessage('This feature will be added soon enough','success')">Explore</a></li>
+                    <li><a href="#" onclick="loadCreatePostPopup()">Create Post</a></li>
+                    <li><a href="#" onclick="window.location.href='message.html'">Messages</a></li>
+                    <li><a href="#"
+                            onclick="showMessage('This feature will be added soon enough','success')">Notifications</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="profile" onclick="window.location.href='user.html'">
+                <img alt="User Profile">
+                <span id="userProfieUsername" class="userProfieUsername">username here</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content animate-fadeIn">
+            <span class="close-btn" onclick="closeCreatePostModal()">&times;</span>
+            <h2>Create New Post</h2>
+            <form id="createPostForm">
+                <label for="postImage">Image</label>
+                <input type="file" id="postImage" name="image" accept="image/*" required />
+
+                <label for="postLocation">Location</label>
+                <input type="text" id="postLocation" name="location" placeholder="e.g. Paris, France" />
+
+                <label for="postComment">Comment</label>
+                <textarea id="postComment" name="comment" rows="3" placeholder="Say something..."></textarea>
+
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeCreatePostModal()">Cancel</button>
+                    <button type="submit" class="post-btn">Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <main class="main-container">
+        <section class="postSection">
+            <h2>Feed</h2>
+            <div class="postContainer">
+                <!-- Dynamic post cards go here -->
+            </div>
+        </section>
+
+
+
+        <section class="settingSection">
+            <h2>Settings</h2>
+            <!-- Add your setting controls here -->
+            <div class="settings-btn-wrapper">
+                <a href="setting.html" class="settings-btn" title="Go to Settings">
+                    <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- Post Popup -->
+    <div id="postPopup" class="popup hidden">
+        <div class="popupContent" onclick="event.stopPropagation()">
+            <div class="popupLeft">
+                <img id="popupImage" src="" alt="Post Image" />
+            </div>
+            <div class="popupRight">
+                <!-- User and comment section -->
+                <div class="postHeader">
+                    <div id="popupUsername" class="popupUsername">username_here</div>
+                </div>
+                <div id="popupComment" class="comment">comment_here</div>
+
+                <!-- Comments section with flex layout -->
+                <div class="contentWrapper">
+                    <!-- Comments Header -->
+                    <div class="commentsHeader">Comments</div>
+
+                    <!-- Scrollable Comments Area -->
+                    <div class="commentsSection">
+                        <!-- Comments will be loaded here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Footer with likes and comment input - always at bottom -->
+                <div class="popupFooter">
+                    <div class="likeSection">
+                        <span id="popupLikeBtn">❤️</span>
+                        <span id="popupLikeCount">0</span>
+                    </div>
+
+                    <div class="addCommentSection">
+                        <input type="text" id="newCommentInput" placeholder="Add a comment..." />
+                        <button id="postCommentBtn">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">Spark</div>
+
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-social">
+                <a href="#"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg"
+                        alt="Facebook" /></a>
+
+                <a href="#"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/twitter/twitter-original.svg"
+                        alt="Twitter" /></a>
+
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                    <img src="https://simpleicons.org/icons/instagram.svg" alt="Instagram"
+                        style="width: 32px; height: 32px;" />
+                </a>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 Socialify. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./sparkHome.js"></script>
+</body>
+
+
+</html>

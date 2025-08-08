@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Post Profile View</title>
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./postProfileView.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="message-container"></div>
+
+    <div class="sidebar">
+        <div class="top">
+            <div class="logo">Spark</div>
+            <div class="nav">
+                <a href="#" onclick="window.location.href='sparkHome.html'"><i class="fas fa-home"></i> Home</a>
+
+                <a href="#" onclick="window.location.href='message.html'"><i class="fas fa-envelope"></i> Messages</a>
+
+                <a href="#" onclick="window.location.href='user.html'"><i class="fas fa-user"></i> Profile</a>
+
+            </div>
+        </div>
+        <div class="footer">
+            &copy; 2025 Spark. All rights reserved.
+        </div>
+    </div>
+
+
+    <div class="main-content">
+        <div class="header">
+            <img src="https://via.placeholder.com/140" alt="Profile Image" class="profile-img">
+            <div class="stats-container">
+                <div class="stat">
+                    <span class="stat-number">2,899</span>
+                    <span class="stat-label">posts</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4.8M</span>
+                    <span class="stat-label">followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">747</span>
+                    <span class="stat-label">following</span>
+                </div>
+            </div>
+            <div class="userProfileUsername">harshvardhanrane <i class="fas fa-check-circle verified-badge"></i></div>
+            <div class="full-name">Hardwardhan Rane</div>
+            <div class="bio">
+                ACTOR<br>
+                Minimalist, loves growing!<br>
+                Managed by @dcatalent
+            </div>
+            <a href="#" class="website">example.com</a>
+        </div>
+
+
+        <div class="posts-section">
+            <div class="posts-header">POSTS</div>
+            <div class="post-grid">
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./postProfileView.js"></script>
+</body>
+
+</html>

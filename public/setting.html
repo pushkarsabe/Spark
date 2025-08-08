@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings Page</title>
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./setting.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="message-container"></div>
+
+
+    <header class="header">
+        <h1>⚙️ Settings</h1>
+        <a href="sparkHome.html" class="homeBtn">🏠 Return Home</a>
+    </header>
+
+    <main class="settings-container">
+        <div class="setting-card">
+            <label class="switch">
+                <input type="checkbox" id="notificationsToggle">
+                <span class="slider"></span>
+            </label>
+            <span>Enable Notifications</span>
+        </div>
+
+        <div class="setting-card danger" id="deleteAccount">
+            🗑️ Delete My Spark Account
+        </div>
+
+        <div class="setting-card" id="signOut">
+            🔓 Sign Out
+        </div>
+    </main>
+
+    <!-- sign out popup -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Sign Out Confirmation</h2>
+                <button id="popup-close" class="popup-close">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p>Are you sure you want to sign out?</p>
+            </div>
+            <div class="popup-actions">
+                <button id="popup-cancel" class="popup-button cancel">Cancel</button>
+                <button id="popup-confirm" class="popup-button confirm">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete account popup -->
+    <div id="delete-popup-overlay" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Delete Account Confirmation</h2>
+                <button id="delete-popup-close" class="popup-close">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p>Are you sure you want to delete your account?</p>
+                <p class="warning-text">This action cannot be undone. All your data will be permanently removed.</p>
+            </div>
+            <div class="popup-actions">
+                <button id="delete-popup-cancel" class="popup-button cancel">Cancel</button>
+                <button id="delete-popup-confirm" class="popup-button confirm">Delete Account</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SparkApp</h3>
+                <p>Making your digital life easier, one feature at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📸</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SparkApp. All rights reserved.</p>
+            <p>Made with ❤️ for the community</p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./setting.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,614 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+#message-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeInOut 3s ease forwards;
+    pointer-events: auto;
+    min-width: 200px;
+    text-align: center;
+}
+
+.message.success {
+    background-color: #4CAF50;
+}
+
+.message.failure {
+    background-color: #f44336;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    10%,
+    90% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Header Style */
+header {
+    background-color: #000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.8s ease-out;
+    box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
+}
+
+/* Home Link Style */
+.home-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.home-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #1e90ff;
+    transition: width 0.3s ease;
+}
+
+.home-link:hover {
+    color: #1e90ff;
+}
+
+.home-link:hover::after {
+    width: 100%;
+}
+
+/* Animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    .home-link {
+        font-size: 1rem;
+    }
+}
+
+
+
+/* Main Section */
+.userProfileSection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    animation: fadeIn 1s ease;
+}
+
+/* Left: Profile Box */
+.userProfileHeader {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slideInLeft 0.8s ease;
+}
+
+.profile-pic img {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid #333;
+}
+
+/* Right: User Info */
+.userProfileInfo {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideInRight 0.8s ease;
+}
+
+.username {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.stats {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stats span {
+    color: #ccc;
+}
+
+
+.edit-btn {
+    background-color: #2b2b2b;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: fit-content;
+    transition: background-color 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.edit-btn:hover {
+    background-color: #444;
+}
+
+.bio {
+    font-size: 1rem;
+    color: #eee;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .userProfileSection {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .userProfileHeader,
+    .userProfileInfo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .stats {
+        justify-content: center;
+    }
+}
+
+
+
+
+
+/* Modal background */
+.modal {
+    display: none; /* hidden by default */
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.4s ease;
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #1f1f1f;
+    margin: 5% auto;
+    padding: 30px 25px;
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.5s ease;
+    color: white;
+}
+
+/* Form inputs */
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 20px;
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* Labels */
+.modal-content label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Close Button */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Buttons */
+.cancel-btn, .save-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cancel-btn {
+    background-color: #444;
+    color: #ccc;
+}
+
+.cancel-btn:hover {
+    background-color: #555;
+}
+
+.save-btn {
+    background-color: #00c896;
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #00e1ab;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideIn {
+    from {transform: translateY(-30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+    
+
+
+
+
+
+
+
+
+
+/* Base spacing and background for post section */
+
+.post-container {
+    width: 85%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.userPostSection {
+    padding: 40px 0;
+    /* Remove horizontal padding from section */
+    background-color: #121212;
+    border-top: 1px solid #333;
+    border-radius: 12px 12px 0 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease both;
+}
+
+/* Centered section header with animation */
+#userPostHeader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+#userPostHeader h2 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grid layout for post cards */
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* Post card styles */
+.post-card {
+    width: 100%;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Image container with fixed aspect ratio */
+.post-img-container {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    /* 1:1 Aspect Ratio */
+}
+
+.post-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* This prevents cropping */
+    background-color: #1a1a1a;
+    /* Dark background for letterboxing */
+}
+
+/* Hover effects */
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.post-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+    .post-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #userPostHeader h2 {
+        font-size: 22px;
+    }
+}
+
+/* Fade-in animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+
+
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup.hidden {
+    display: none;
+}
+
+.popupContent {
+    display: flex;
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 900px;
+    width: 90%;
+    max-height: 80%;
+}
+
+.popupLeft img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popupLeft {
+    flex: 1;
+    background: black;
+}
+
+.popupRight {
+    flex: 1;
+    padding: 1.5rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #1a1a1a;
+}
+
+.username {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.comment {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.likeSection {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .popupContent {
+        flex-direction: column;
+        max-height: 90%;
+    }
+
+    .popupLeft,
+    .popupRight {
+        flex: none;
+        width: 100%;
+    }
+
+    .popupLeft img {
+        max-height: 300px;
+    }
+}

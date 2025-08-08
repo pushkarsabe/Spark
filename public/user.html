@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="user.css">
+    <link rel="shortcut icon" href="#">
+</head>
+
+<body>
+    <div id="message-container"></div>
+
+
+    <header>
+        <a href="sparkHome.html" class="home-link">Home</a>
+    </header>
+
+    <section class="userProfileSection">
+        <div class="userProfileHeader">
+            <!-- Profile image or placeholder -->
+            <div class="profile-pic">
+                <img alt="User Avatar" />
+            </div>
+        </div>
+
+        <div id="userProfileDiv" class="userProfileInfo">
+            <h2 class="username">antonishsabe</h2>
+            <div class="stats">
+                <span><strong>0</strong> posts</span>
+                <span><strong>1</strong> follower</span>
+                <span><strong>2</strong> following</span>
+            </div>
+            <button class="edit-btn" onclick="openEditUserPopup()">Edit profile</button>
+            <div class="bio">
+                <strong>ydbwud</strong><br />
+                hi there
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Edit Modal -->
+    <!-- Profile Edit Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required />
+
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="website">Website</label>
+                <input type="url" id="website" name="website" placeholder="https://yourwebsite.com" />
+
+                <label for="profileImage">Profile Image</label>
+                <input type="file" id="profileImage" name="profileImage" accept="image/*" />
+
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" rows="3"></textarea>
+
+                <label for="setUserName">Username</label>
+                <input type="text" id="setUserName" name="setUserName" />
+
+                <div class="button-group">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <hr><br><br>
+
+    <section class="userPostSection">
+        <div class="post-container">
+            <div id="userPostHeader" class="fade-in">
+                <h2>Posts</h2>
+            </div>
+            <div id="userPostDiv" class="post-grid">
+                <!-- Post cards will go here -->
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Post Popup -->
+    <div id="postPopup" class="popup hidden">
+        <div class="popupContent" onclick="event.stopPropagation()">
+            <div class="popupLeft">
+                <img id="popupImage" src="" alt="Post Image" />
+            </div>
+            <div class="popupRight">
+                <div id="popupUsername" class="username">username_here</div>
+                <div id="popupComment" class="comment">comment_here</div>
+                <div class="likeSection">
+                    <span id="popupLikeBtn">❤️</span>
+                    <span id="popupLikeCount">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./user.js"></script>
+</body>
+
+</html>
